@@ -105,27 +105,38 @@ export function stepKoi(
   const steerTo = (target: Point, gain: number, limit: number) =>
     clamp(wrapAngle(Math.atan2(target.y - head.y, target.x - head.x) - state.heading) * gain, -limit, limit)
 
-  // Drift back in once the head leaves the pond.
-  const margin = length * 0.05
-  const overshoot = Math.max(
-    0,
-    -margin - head.x,
-    head.x - (pond.width + margin),
-    -margin - head.y,
-    head.y - (pond.height + margin),
-  )
-  const edge = clamp(overshoot / (length * 0.3), 0, 1)
-  if (edge > 0) {
-    turn = lerp(turn, steerTo({ x: pond.width / 2, y: pond.height / 2 }, 2.5, config.maxTurn * 1.3), edge)
+  // Keep the fish inside the pond - proactive boundary avoidance.
+  // Gently steers back toward the center before reaching the pond edge,
+  // keeping both fishes comfortably visible within the pond.
+  const boundX = length * 0.5
+  const boundY = length * 0.45
+  const distLeft = head.x - boundX
+  const distRight = pond.width - boundX - head.x
+  const distTop = head.y - boundY
+  const distBottom = pond.height - boundY - head.y
+
+  const minWallDist = Math.min(distLeft, distRight, distTop, distBottom)
+  const centerTarget = { x: pond.width * 0.5, y: pond.height * 0.5 }
+
+  if (minWallDist < 0) {
+    // Past the soft boundary: firm steering back to center
+    const intensity = clamp(Math.abs(minWallDist) / (length * 0.35), 0, 1)
+    const steerForce = steerTo(centerTarget, 3.8, config.maxTurn * 1.8)
+    turn = lerp(turn, steerForce, 0.55 + intensity * 0.45)
+  } else if (minWallDist < length * 0.35) {
+    // Approaching wall: smooth anticipatory turn inward
+    const proximity = 1 - minWallDist / (length * 0.35)
+    const steerForce = steerTo(centerTarget, 2.2, config.maxTurn * 1.3)
+    turn = lerp(turn, steerForce, proximity * 0.6)
   }
 
   // Keep a little distance from other koi.
   otherHeads.forEach((other) => {
     const distance = Math.hypot(head.x - other.x, head.y - other.y)
-    const radius = length * 0.7
+    const radius = length * 0.8
     if (distance < radius) {
       const away = { x: head.x + (head.x - other.x), y: head.y + (head.y - other.y) }
-      turn = lerp(turn, steerTo(away, 2.5, config.maxTurn * 1.3), (1 - distance / radius) * 0.7)
+      turn = lerp(turn, steerTo(away, 2.8, config.maxTurn * 1.4), (1 - distance / radius) * 0.75)
     }
   })
 

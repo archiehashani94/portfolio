@@ -50,7 +50,7 @@ function ProjectCard({ project }) {
   const titleId = `${id}-title`
 
   return (
-    <article className="projects__card" aria-labelledby={titleId}>
+    <article className="projects__card" id={id} aria-labelledby={titleId}>
       <div className="projects__media">
         <img className="projects__image" src={image} alt={imageAlt} width="1568" height="980" loading="lazy" />
       </div>
@@ -112,7 +112,7 @@ function ProjectCard({ project }) {
 
 export default function Projects() {
   return (
-    <section className="projects" aria-labelledby="projects-heading">
+    <section className="projects fade-in-section" aria-labelledby="projects-heading">
       <h2 className="section-heading" id="projects-heading">
         Projects
       </h2>

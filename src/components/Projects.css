@@ -30,12 +30,43 @@
   border-radius: var(--projects-card-radius);
   background: #fff;
   box-shadow: 0 8px 24px rgb(27 37 23 / 6%);
-  transition: transform 260ms ease, box-shadow 260ms ease;
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+  scroll-margin-top: clamp(40px, 10vh, 80px);
 }
 
 .projects__card:hover {
   box-shadow: 0 16px 36px rgb(27 37 23 / 10%);
   transform: translateY(-4px);
+}
+
+.projects__card--highlighted {
+  border-color: var(--sage);
+  animation: projectHighlightPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes projectHighlightPulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(138, 158, 127, 0.8),
+      0 8px 24px rgb(27 37 23 / 6%);
+    transform: translateY(0);
+  }
+  20% {
+    box-shadow:
+      0 0 0 6px rgba(138, 158, 127, 0.55),
+      0 18px 40px rgba(27, 37, 23, 0.16);
+    transform: translateY(-6px);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(138, 158, 127, 0.35),
+      0 14px 32px rgba(27, 37, 23, 0.12);
+    transform: translateY(-4px);
+  }
+  100% {
+    box-shadow: 0 8px 24px rgb(27 37 23 / 6%);
+    transform: translateY(0);
+  }
 }
 
 .projects__media {
@@ -260,6 +291,12 @@
   .projects__image,
   .projects__button {
     transition: none;
+  }
+
+  .projects__card--highlighted {
+    animation: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(138, 158, 127, 0.6);
   }
 
   .projects__card:hover {

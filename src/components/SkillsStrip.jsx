@@ -103,9 +103,9 @@ export default function SkillsStrip() {
   const [paused, setPaused] = useState(false)
 
   return (
-    <section className="skills-strip" aria-labelledby="skills-heading" data-paused={paused}>
+    <section className="skills-strip fade-in-section" aria-labelledby="skills-heading" data-paused={paused}>
       <h2 className="section-heading skills-strip__heading" id="skills-heading">
-        What i work with
+        What I work with
       </h2>
       <svg className="skills-strip__defs" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>

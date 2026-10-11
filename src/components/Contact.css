@@ -11,16 +11,20 @@
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  width: min(100%, 1040px);
-  padding: clamp(40px, 7vw, 72px) clamp(20px, 5vw, 48px);
-  border: 1px solid var(--sage-border);
-  border-radius: 28px;
-  background: var(--sage);
+  width: var(--pond-width);
+  max-width: 100%;
+  padding: clamp(48px, 8vw, 76px) clamp(20px, 4vw, 36px);
+  border: none;
+  border-radius: var(--pond-radius, 30px);
+  background: radial-gradient(ellipse at center, rgba(138, 158, 127, 0.55) 0%, rgba(138, 158, 127, 0.25) 55%, transparent 80%);
   text-align: center;
 }
 
 .contact__heading {
-  font-size: clamp(34px, 5vw, 56px);
+  font-family: var(--font-body);
+  font-size: clamp(28px, 2.5vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .contact__text {
@@ -48,34 +52,38 @@
   gap: 10px;
   min-height: 48px;
   padding: 0 20px 0 6px;
-  border: 1px solid var(--sage-border);
   border-radius: 999px;
   color: var(--forest-ink);
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   overflow-wrap: anywhere;
-  transition: background-color 180ms ease, transform 180ms ease;
+  transition: background-color 180ms ease, transform 180ms ease, border-color 180ms ease;
 }
 
 .contact__email {
   margin-top: 8px;
   color: #fff;
   background: var(--forest-ink);
-  border-color: var(--forest-ink);
+  border: 1px solid var(--forest-ink);
 }
 
 .contact__email:hover {
   background: #2a3825;
+  border-color: #2a3825;
   transform: translateY(-2px);
 }
 
 .contact__link {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(120, 137, 109, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .contact__link:hover {
-  background: rgb(255 255 255 / 28%);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(120, 137, 109, 0.7);
   transform: translateY(-2px);
 }
 

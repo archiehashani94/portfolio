@@ -14,7 +14,7 @@ const LINKS = [
 
 export default function Contact() {
   return (
-    <section className="contact" id="contact" aria-labelledby="contact-heading">
+    <section className="contact fade-in-section" id="contact" aria-labelledby="contact-heading">
       <div className="contact__panel">
         <h2 className="section-heading contact__heading" id="contact-heading">
           Hit me up.

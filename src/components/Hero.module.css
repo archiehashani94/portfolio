@@ -26,43 +26,26 @@
   transform: translateX(-50%);
 }
 
-.homeButton,
-.workButton {
+.homeButton {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
+  width: 42px;
+  height: 42px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  text-decoration: none;
-  transition: background-color 180ms ease, transform 180ms ease;
-}
-
-.homeButton {
-  width: 42px;
-  height: 42px;
   color: #242520;
   background: #fff;
   box-shadow: 0 1px 8px rgb(25 31 24 / 8%);
-}
-
-.workButton {
-  width: 32px;
-  height: 32px;
-  color: #a3a49e;
-  background: #f4f4f2;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .homeButton svg {
   width: 13px;
   height: 13px;
   stroke-width: 2.2;
-}
-
-.workButton svg {
-  width: 13px;
-  height: 13px;
-  stroke-width: 1.8;
 }
 
 .homeButton:hover {
@@ -75,13 +58,21 @@
   outline-offset: 3px;
 }
 
-.workButton:disabled {
-  cursor: not-allowed;
+.pondCaption {
+  margin: 16px auto 0;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  text-align: center;
+  max-width: var(--pond-width);
 }
 
 .introduction {
   width: min(var(--content-width), var(--pond-width));
-  margin: var(--hero-gap) auto 0;
+  margin: clamp(38px, 5.5vh, 52px) auto 0;
 }
 
 .copy {

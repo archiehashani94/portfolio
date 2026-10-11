@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, House } from 'lucide-react'
+import { House } from 'lucide-react'
 import styles from './Hero.module.css'
 import KoiPond from './KoiPond'
 
@@ -10,11 +10,11 @@ export default function Hero() {
           <a className={styles.homeButton} href="#home" aria-label="Home" aria-current="page">
             <House aria-hidden="true" />
           </a>
-          <button className={styles.workButton} type="button" disabled aria-label="Work is not available yet">
-            <BriefcaseBusiness aria-hidden="true" />
-          </button>
         </nav>
         <KoiPond />
+        <p className={styles.pondCaption}>
+          Every fish is something I built. Poke one. The pond’s not full yet.
+        </p>
 
         <div className={styles.introduction}>
           <p className={`${styles.copy} ${styles.greeting}`}>Hey,</p>
