@@ -1,0 +1,172 @@
+.skills-strip {
+  --skills-bg: #8a9e7f;
+  --skills-border: #78896d;
+  --skills-ink: #1b2517;
+  --skills-width: 222px;
+  --skills-height: 84px;
+  --skills-gap: 14px;
+  /* Six boxes plus six gaps: exactly one set, which is the distance the track travels per loop. */
+  --skills-set-width: calc(6 * (var(--skills-width) + var(--skills-gap)));
+  --skills-duration: 52s;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  padding: clamp(64px, 10vh, 112px) 0 clamp(64px, 10vh, 112px);
+  overflow: hidden;
+  background: var(--page-bg, #fff);
+}
+
+.skills-strip__heading {
+  margin-bottom: 20px;
+  padding: 0 20px;
+}
+
+.skills-strip__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.skills-strip__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--skills-gap);
+  width: 100%;
+}
+
+.skills-strip__row {
+  width: 100%;
+  overflow: hidden;
+}
+
+.skills-strip__track {
+  display: flex;
+  width: max-content;
+  animation: skills-strip-scroll var(--skills-duration) linear infinite;
+  will-change: transform;
+}
+
+/* Top row travels left to right, bottom row right to left. */
+.skills-strip__track--right {
+  animation-direction: reverse;
+}
+
+.skills-strip__track--left {
+  animation-direction: normal;
+}
+
+/* Hover anywhere on the strip, or the Pause button, stops both rows. */
+.skills-strip__rows:hover .skills-strip__track,
+.skills-strip[data-paused='true'] .skills-strip__track {
+  animation-play-state: paused;
+}
+
+.skills-strip__set {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--skills-gap);
+  margin: 0;
+  padding: 0 var(--skills-gap) 0 0;
+  list-style: none;
+}
+
+.skills-strip__skill {
+  display: flex;
+  flex: 0 0 var(--skills-width);
+  align-items: center;
+  gap: 12px;
+  width: var(--skills-width);
+  height: var(--skills-height);
+  padding: 0 12px 0 16px;
+  border: 1px solid var(--skills-border);
+  border-radius: 20px;
+  background: var(--skills-bg);
+}
+
+.skills-strip__logo {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.skills-strip__icon {
+  width: 28px;
+  height: 28px;
+}
+
+.skills-strip__name {
+  min-width: 0;
+  color: var(--skills-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.skills-strip__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 12px;
+  border: 1px solid var(--skills-border);
+  border-radius: 999px;
+  color: var(--skills-ink);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.skills-strip__toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.skills-strip__toggle:hover {
+  background: #eef2eb;
+}
+
+.skills-strip__toggle:focus-visible {
+  outline: 2px solid var(--skills-border);
+  outline-offset: 3px;
+}
+
+@keyframes skills-strip-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(calc(var(--skills-set-width) * -1), 0, 0);
+  }
+}
+
+/* No motion: show one static, wrapped set and hide the play control. */
+@media (prefers-reduced-motion: reduce) {
+  .skills-strip__track {
+    width: 100%;
+    justify-content: center;
+    animation: none;
+    will-change: auto;
+  }
+
+  .skills-strip__set {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .skills-strip__set[aria-hidden='true'],
+  .skills-strip__toggle {
+    display: none;
+  }
+}

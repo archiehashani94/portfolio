@@ -1,0 +1,121 @@
+.contact {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 20px clamp(64px, 10vh, 112px);
+  background: var(--page-bg, #fff);
+}
+
+.contact__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 1040px);
+  padding: clamp(40px, 7vw, 72px) clamp(20px, 5vw, 48px);
+  border: 1px solid var(--sage-border);
+  border-radius: 28px;
+  background: var(--sage);
+  text-align: center;
+}
+
+.contact__heading {
+  font-size: clamp(34px, 5vw, 56px);
+}
+
+.contact__text {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--forest-ink);
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.6;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact__email,
+.contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px 0 6px;
+  border: 1px solid var(--sage-border);
+  border-radius: 999px;
+  color: var(--forest-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.contact__email {
+  margin-top: 8px;
+  color: #fff;
+  background: var(--forest-ink);
+  border-color: var(--forest-ink);
+}
+
+.contact__email:hover {
+  background: #2a3825;
+  transform: translateY(-2px);
+}
+
+.contact__link {
+  background: transparent;
+}
+
+.contact__link:hover {
+  background: rgb(255 255 255 / 28%);
+  transform: translateY(-2px);
+}
+
+.contact__email:focus-visible,
+.contact__link:focus-visible {
+  outline: 2px solid var(--forest-ink);
+  outline-offset: 3px;
+}
+
+.contact__logo {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--forest-ink);
+  background: #fff;
+}
+
+.contact__logo svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (max-width: 640px) {
+  .contact__email {
+    max-width: 100%;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__email,
+  .contact__link {
+    transition: none;
+  }
+
+  .contact__email:hover,
+  .contact__link:hover {
+    transform: none;
+  }
+}

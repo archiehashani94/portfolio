@@ -1,0 +1,77 @@
+.pond {
+  position: relative;
+  isolation: isolate;
+  width: var(--pond-width);
+  aspect-ratio: 1.57 / 1;
+  overflow: hidden;
+  border-radius: var(--pond-radius);
+  background: #244737;
+  box-shadow: var(--pond-shadow);
+  touch-action: pan-y;
+}
+
+.water,
+.waterTint,
+.fishLayer,
+.ripples,
+.feather {
+  position: absolute;
+  inset: 0;
+}
+
+.water {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.72) brightness(0.68) hue-rotate(14deg);
+}
+
+.waterTint {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 48% 44%, transparent 36%, rgb(13 40 30 / 0.24) 100%),
+    rgb(17 52 37 / 0.13);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.fishLayer {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ripples {
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ripple {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 1px solid rgb(237 248 226 / 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgb(213 236 216 / 0.16), inset 0 0 10px rgb(237 248 226 / 0.22);
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.feather {
+  z-index: 4;
+  background:
+    linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0.55) 2%, transparent 5.5%, transparent 94.5%, rgb(255 255 255 / 0.55) 98%, #fff 100%),
+    linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0.55) 2%, transparent 6%, transparent 94%, rgb(255 255 255 / 0.55) 98%, #fff 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .pond {
+    border-radius: 24px;
+  }
+}

@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light;
+  --page-bg: #fff;
+  --ink: #444741;
+  --ink-soft: #777a73;
+  --pond-green: #183b30;
+  --koi-orange: #d66e38;
+  --font-body: 'Source Sans 3', 'Helvetica Neue', sans-serif;
+  --font-role: 'Caveat', cursive;
+  --pond-width: min(34vw, 620px);
+  --pond-radius: 30px;
+  --content-width: min(33vw, 520px);
+  --hero-gap: clamp(56px, 8vh, 72px);
+  --pond-shadow: 0 12px 30px rgb(20 47 36 / 8%);
+  --sage: #8a9e7f;
+  --sage-border: #78896d;
+  --forest-ink: #1b2517;
+  --card-border: #e5e7e0;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --pond-width: calc(100vw - 40px);
+    --content-width: 460px;
+  }
+}
