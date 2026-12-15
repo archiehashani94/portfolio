@@ -10,31 +10,14 @@ type KoiFishSvgProps = {
  * `bindKoi`, so React only renders this once.
  */
 function KoiFishSvg({ config }: KoiFishSvgProps) {
-  const { id, projectId, label, body, fin, patches } = config
+  const { id, body, fin, patches } = config
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      const el = document.getElementById(projectId)
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' })
-        el.classList.remove('projects__card--highlighted')
-        void el.offsetWidth
-        el.classList.add('projects__card--highlighted')
-        setTimeout(() => el.classList.remove('projects__card--highlighted'), 2400)
-      }
-    }
-  }
-
+  // Decorative: the pond's pointer handler drives click/touch navigation via
+  // the data-koi attribute. These fish live inside an aria-hidden SVG, so they
+  // carry no focusable/interactive ARIA — projects stay reachable via the
+  // Projects section below.
   return (
-    <g
-      data-koi={id}
-      role="button"
-      tabIndex={0}
-      aria-label={`Koi fish: view ${label}`}
-      onKeyDown={handleKeyDown}
-    >
-      <title>{`Touch to view ${label}`}</title>
+    <g data-koi={id}>
       <defs>
         <linearGradient id={`koi-fin-${id}`} x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor={fin} stopOpacity="0.9" />
