@@ -1,9 +1,37 @@
 import { ArrowUpRight } from 'lucide-react'
-import { SiFastapi, SiGithub, SiHuggingface, SiPython, SiReact, SiVercel } from 'react-icons/si'
+import {
+  SiEthereum,
+  SiFastapi,
+  SiGithub,
+  SiHuggingface,
+  SiNextdotjs,
+  SiPython,
+  SiReact,
+  SiSolidity,
+  SiVercel,
+} from 'react-icons/si'
 import './Projects.css'
 
-// TODO: point each githubUrl at its specific repository (currently the profile).
 const PROJECTS = [
+  {
+    id: 'apni-awaaz',
+    title: 'Apni Awaaz',
+    pitch: 'Type or tap a reply — the app speaks it back in a clone of your own voice.',
+    image: '/images/apni-awaaz.png',
+    imageAlt: 'Apni Awaaz chat interface where a typed message is spoken aloud in a cloned voice',
+    bullets: [
+      'Clones your voice from a short sample using Gnani voice-clone embeddings',
+      'Suggests three tappable replies with an Evon v3.3 LLM',
+      'API keys stay server-side on FastAPI — the browser never touches them',
+    ],
+    stack: [
+      { name: 'Next.js', Icon: SiNextdotjs, color: '#000000' },
+      { name: 'FastAPI', Icon: SiFastapi, color: '#009688' },
+      { name: 'Python', Icon: SiPython, color: '#3776AB' },
+    ],
+    liveUrl: 'https://apni-awaaz.vercel.app',
+    githubUrl: 'https://github.com/archiehashani94/APNI_AWAAZ',
+  },
   {
     id: 'startup-validator',
     title: 'Startup Validator',
@@ -21,7 +49,7 @@ const PROJECTS = [
       { name: 'Vercel', Icon: SiVercel, color: '#000000' },
     ],
     liveUrl: 'https://startup-validator-zeta.vercel.app/',
-    githubUrl: 'https://github.com/archiehashani94',
+    githubUrl: 'https://github.com/archiehashani94/startup-validator',
   },
   {
     id: 'jan-seva-env',
@@ -41,7 +69,26 @@ const PROJECTS = [
       { name: 'Hugging Face', Icon: SiHuggingface, color: '#FFD21E' },
     ],
     liveUrl: 'https://jan-seva-env.vercel.app/',
-    githubUrl: 'https://github.com/archiehashani94',
+    githubUrl: 'https://github.com/archiehashani94/JanSevaEnv',
+  },
+  {
+    id: 'mohar',
+    title: 'Mohar',
+    pitch: 'Privacy-preserving health insurance claims — insurers pay out, diagnoses stay sealed.',
+    image: '/images/mohar.png',
+    imageAlt: 'Mohar overview diagram of a zero-knowledge health insurance claim flow',
+    bullets: [
+      'Hospitals prove a claim is valid with a zero-knowledge proof generated in the browser',
+      'A smart contract verifies it and pays in seconds — the insurer never sees the diagnosis',
+      'Noir + UltraHonk proofs, a Solidity verifier and Anon Aadhaar, built for Hackasol 5.0',
+    ],
+    stack: [
+      { name: 'Solidity', Icon: SiSolidity, color: '#363636' },
+      { name: 'Ethereum', Icon: SiEthereum, color: '#627EEA' },
+      { name: 'React', Icon: SiReact, color: '#61DAFB' },
+    ],
+    liveUrl: 'https://dist-eight-fawn-02phq3yzdq.vercel.app/',
+    githubUrl: 'https://github.com/archiehashani94/mohar-api',
   },
 ]
 
@@ -60,10 +107,12 @@ function ProjectCard({ project }) {
           <h3 className="projects__title" id={titleId}>
             {title}
           </h3>
-          <span className="projects__live">
-            <span className="projects__live-dot" aria-hidden="true" />
-            Live
-          </span>
+          {liveUrl && (
+            <span className="projects__live">
+              <span className="projects__live-dot" aria-hidden="true" />
+              Live
+            </span>
+          )}
         </div>
 
         <p className="projects__pitch">{pitch}</p>
@@ -86,17 +135,19 @@ function ProjectCard({ project }) {
         </ul>
 
         <div className="projects__actions">
+          {liveUrl && (
+            <a
+              className="projects__button projects__button--filled"
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Live site
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          )}
           <a
-            className="projects__button projects__button--filled"
-            href={liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Live site
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-          <a
-            className="projects__button projects__button--outline"
+            className={`projects__button ${liveUrl ? 'projects__button--outline' : 'projects__button--filled'}`}
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
