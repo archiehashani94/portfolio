@@ -10,15 +10,11 @@ type KoiFishSvgProps = {
  * `bindKoi`, so React only renders this once.
  */
 function KoiFishSvg({ config }: KoiFishSvgProps) {
-  const { id, body, fin, patches } = config
-
-  const projectName = id === 'sanke' ? 'Startup Validator' : 'JanSevaEnv'
-  const colorName = id === 'sanke' ? 'White' : 'Orange'
+  const { id, projectId, label, body, fin, patches } = config
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
-      const projectId = id === 'sanke' ? 'startup-validator' : 'jan-seva-env'
       const el = document.getElementById(projectId)
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -35,10 +31,10 @@ function KoiFishSvg({ config }: KoiFishSvgProps) {
       data-koi={id}
       role="button"
       tabIndex={0}
-      aria-label={`${colorName} koi fish: View ${projectName}`}
+      aria-label={`Koi fish: view ${label}`}
       onKeyDown={handleKeyDown}
     >
-      <title>{`${colorName} koi: Touch to view ${projectName}`}</title>
+      <title>{`Touch to view ${label}`}</title>
       <defs>
         <linearGradient id={`koi-fin-${id}`} x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor={fin} stopOpacity="0.9" />

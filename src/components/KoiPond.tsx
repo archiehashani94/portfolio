@@ -124,7 +124,7 @@ export default function KoiPond() {
         hoveredFishId = hitId
         if (hoverPillRef.current && hoverPillTextRef.current) {
           if (hitId) {
-            hoverPillTextRef.current.textContent = hitId === 'sanke' ? 'Startup Validator' : 'JanSevaEnv'
+            hoverPillTextRef.current.textContent = koiFish.find((c) => c.id === hitId)?.label ?? ''
             hoverPillRef.current.classList.add(styles.hoverPillVisible)
           } else {
             hoverPillRef.current.classList.remove(styles.hoverPillVisible)
@@ -242,8 +242,7 @@ export default function KoiPond() {
           gsap.to(touchedFish.state, { burst: 0, duration: 2.0, ease: 'power2.out', overwrite: true })
         }
 
-        const projectId = hitFishId === 'sanke' ? 'startup-validator' : 'jan-seva-env'
-        navigateToProject(projectId)
+        if (touchedFish) navigateToProject(touchedFish.config.projectId)
       } else if (currentPointer && emptyNoticeRef.current) {
         // Empty water clicked: show "Reserved for the next thing I build." for 2 seconds
         const notice = emptyNoticeRef.current
@@ -289,7 +288,7 @@ export default function KoiPond() {
       className={styles.pond}
       ref={pondRef}
       role="group"
-      aria-label="A sunlit pond with two swimming koi representing projects. Touch the white koi for Startup Validator, or the orange koi for JanSevaEnv."
+      aria-label="A sunlit pond of swimming koi, each one a project. Touch a koi to jump to its project below."
     >
       <img
         className={styles.water}

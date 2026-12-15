@@ -10,6 +10,10 @@ export type KoiPatch = {
 
 export type KoiConfig = {
   id: string
+  /** DOM id of the project card this koi swims to. */
+  projectId: string
+  /** Project title shown in the hover pill and accessible labels. */
+  label: string
   /** Fish length as a fraction of the pond width. */
   length: number
   /** Cruising speed in body lengths per second. */
@@ -34,6 +38,8 @@ const INK = '#2b2723'
 export const koiFish: KoiConfig[] = [
   {
     id: 'sanke',
+    projectId: 'startup-validator',
+    label: 'Startup Validator',
     length: 0.33,
     speed: 0.28,
     maxTurn: 1.15,
@@ -56,6 +62,8 @@ export const koiFish: KoiConfig[] = [
   },
   {
     id: 'showa',
+    projectId: 'jan-seva-env',
+    label: 'JanSevaEnv',
     length: 0.31,
     speed: 0.26,
     maxTurn: 1.25,
@@ -70,6 +78,46 @@ export const koiFish: KoiConfig[] = [
       { t: 0.38, offset: -0.35, radius: 0.05, color: CREAM },
       { t: 0.6, offset: 0.3, radius: 0.05, color: CREAM },
       { t: 0.72, offset: -0.1, radius: 0.04, color: CREAM },
+    ],
+  },
+  {
+    id: 'kohaku',
+    projectId: 'apni-awaaz',
+    label: 'Apni Awaaz',
+    length: 0.3,
+    speed: 0.3,
+    maxTurn: 1.2,
+    wander: [0.32, 0.8],
+    seed: 27,
+    start: { x: 0.52, y: 0.28, heading: 2.1 },
+    body: '#f2ede2',
+    fin: '#f1cfae',
+    patches: [
+      { t: 0.12, offset: 0.05, radius: 0.06, color: SOFT_ORANGE },
+      { t: 0.28, offset: -0.2, radius: 0.055, color: ORANGE },
+      { t: 0.46, offset: 0.3, radius: 0.05, color: ORANGE },
+      { t: 0.6, offset: -0.15, radius: 0.045, color: SOFT_ORANGE },
+      { t: 0.34, offset: 0.4, radius: 0.012, color: INK },
+      { t: 0.66, offset: 0, radius: 0.01, color: INK },
+    ],
+  },
+  {
+    id: 'karasu',
+    projectId: 'mohar',
+    label: 'Mohar',
+    length: 0.28,
+    speed: 0.24,
+    maxTurn: 1.3,
+    wander: [0.26, 0.68],
+    seed: 41,
+    start: { x: 0.3, y: 0.7, heading: 5.6 },
+    body: '#2f2a26',
+    fin: '#8a7d70',
+    patches: [
+      { t: 0.2, offset: 0.1, radius: 0.06, color: ORANGE },
+      { t: 0.4, offset: -0.25, radius: 0.05, color: CREAM },
+      { t: 0.58, offset: 0.3, radius: 0.05, color: ORANGE },
+      { t: 0.7, offset: -0.1, radius: 0.04, color: CREAM },
     ],
   },
 ]
