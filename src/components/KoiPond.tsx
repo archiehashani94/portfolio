@@ -13,8 +13,7 @@ import {
   type Point,
 } from './koiSimulation'
 
-const pondImage =
-  'https://images.unsplash.com/photo-1623185832866-0be1ecb938f0?auto=format&fit=crop&w=1200&q=85'
+const pondImage = '/images/pond.webp'
 
 export default function KoiPond() {
   const pondRef = useRef<HTMLDivElement>(null)

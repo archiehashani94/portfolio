@@ -17,7 +17,7 @@ const PROJECTS = [
     id: 'apni-awaaz',
     title: 'Apni Awaaz',
     pitch: 'Type or tap a reply — the app speaks it back in a clone of your own voice.',
-    image: '/images/apni-awaaz.png',
+    image: '/images/apni-awaaz.webp',
     imageAlt: 'Apni Awaaz chat interface where a typed message is spoken aloud in a cloned voice',
     bullets: [
       'Clones your voice from a short sample using Gnani voice-clone embeddings',
@@ -36,7 +36,7 @@ const PROJECTS = [
     id: 'startup-validator',
     title: 'Startup Validator',
     pitch: 'Paste your startup idea, get a brutally honest report card in 30 seconds.',
-    image: '/images/startup-validator.png',
+    image: '/images/startup-validator.webp',
     imageAlt: 'Startup Validator landing page with the headline "your startup idea, validated in 30 seconds" beside a chrome humanoid head',
     bullets: [
       'Searches the web for real competitors',
@@ -56,7 +56,7 @@ const PROJECTS = [
     title: 'JanSevaEnv',
     pitch:
       'An RL environment where AI agents investigate Indian welfare and pension grievances and diagnose the root cause.',
-    image: '/images/jan-seva-env.png',
+    image: '/images/jan-seva-env.webp',
     imageAlt: 'JanSevaEnv dashboard showing case stats, available tasks and recent episodes on a dark theme',
     bullets: [
       'Three difficulty levels: PM-KISAN, pensions, MGNREGA',
@@ -75,7 +75,7 @@ const PROJECTS = [
     id: 'mohar',
     title: 'Mohar',
     pitch: 'Privacy-preserving health insurance claims — insurers pay out, diagnoses stay sealed.',
-    image: '/images/mohar.png',
+    image: '/images/mohar.webp',
     imageAlt: 'Mohar overview diagram of a zero-knowledge health insurance claim flow',
     bullets: [
       'Hospitals prove a claim is valid with a zero-knowledge proof generated in the browser',
