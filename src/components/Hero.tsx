@@ -20,7 +20,7 @@ export default function Hero() {
           <p className={`${styles.copy} ${styles.greeting}`}>Hey,</p>
           <p className={styles.copy}>
             I'm Archie, a 19 year old{' '}
-            <span className={styles.role}>SOFTWARE DEVELOPER</span> who lives
+            <span className={styles.role}>AI ENGINEER</span> who lives
             somewhere between code and chaos. I build apps, mess with blockchains,
             and ship open source for fun. Scroll down, the good stuff is below.
           </p>
