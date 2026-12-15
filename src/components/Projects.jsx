@@ -163,7 +163,7 @@ function ProjectCard({ project }) {
 
 export default function Projects() {
   return (
-    <section className="projects fade-in-section" aria-labelledby="projects-heading">
+    <section id="projects" className="projects fade-in-section" aria-labelledby="projects-heading">
       <h2 className="section-heading" id="projects-heading">
         Projects
       </h2>

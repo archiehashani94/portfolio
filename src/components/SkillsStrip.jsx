@@ -103,7 +103,7 @@ export default function SkillsStrip() {
   const [paused, setPaused] = useState(false)
 
   return (
-    <section className="skills-strip fade-in-section" aria-labelledby="skills-heading" data-paused={paused}>
+    <section id="skills" className="skills-strip fade-in-section" aria-labelledby="skills-heading" data-paused={paused}>
       <h2 className="section-heading skills-strip__heading" id="skills-heading">
         What I work with
       </h2>

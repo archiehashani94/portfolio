@@ -18,6 +18,14 @@ html {
   min-width: 320px;
   min-height: 100%;
   background: var(--page-bg);
+  /* Offset anchor jumps so the sticky nav doesn't cover section headings. */
+  scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
