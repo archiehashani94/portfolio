@@ -46,6 +46,54 @@
   margin-bottom: 12px;
 }
 
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(22px, 3.5vh, 32px);
+}
+
+.resumeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--sage-border);
+  border-radius: 999px;
+  color: var(--forest-ink);
+  background: var(--sage);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.resumeButton svg {
+  width: 16px;
+  height: 16px;
+}
+
+.resumeButton:hover {
+  background: #7d9271;
+  transform: translateY(-1px);
+}
+
+.resumeButton:active {
+  transform: translateY(1px);
+}
+
+.resumeButton:focus-visible {
+  outline: 2px solid var(--sage-border);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resumeButton {
+    transition: none;
+  }
+}
+
 .role {
   display: inline-block;
   color: var(--ink);
