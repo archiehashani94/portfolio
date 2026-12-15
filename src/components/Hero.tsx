@@ -1,4 +1,3 @@
-import { House } from 'lucide-react'
 import styles from './Hero.module.css'
 import KoiPond from './KoiPond'
 
@@ -6,11 +5,6 @@ export default function Hero() {
   return (
     <main className={styles.page}>
       <section className={styles.hero} id="home" aria-label="Introduction">
-        <nav className={styles.navigation} aria-label="Main navigation">
-          <a className={styles.homeButton} href="#home" aria-label="Home" aria-current="page">
-            <House aria-hidden="true" />
-          </a>
-        </nav>
         <KoiPond />
         <p className={styles.pondCaption}>
           Every fish is something I built. Poke one. The pond’s not full yet.
